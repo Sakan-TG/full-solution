@@ -155,9 +155,10 @@
   <footer>سكن — إحدى شركات مجموعة التركي</footer>
 </div>
 
+<script src="site-data.js"></script>
 <script>
 (function(){
-  var phone = "201040066782";
+  var phone = (window.SAKAN_DATA && window.SAKAN_DATA.whatsapp) || "201036535503";
   document.querySelectorAll('[data-msg]').forEach(function(el){
     var msg = el.getAttribute('data-msg') || '';
     el.setAttribute('href', 'https://wa.me/' + phone + (msg ? ('?text=' + encodeURIComponent(msg)) : ''));
