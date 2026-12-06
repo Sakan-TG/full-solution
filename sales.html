@@ -14,10 +14,14 @@ input:focus{outline:2px solid var(--maroon);border-color:var(--maroon)}
 button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--maroon);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.6}.err{color:#A3263B;font-size:13.5px;min-height:20px;margin-top:10px}
 a{display:inline-block;margin-top:14px;color:var(--maroon);font-size:13.5px}
+.pwrap{position:relative}.pwrap input{padding-left:50px;padding-right:50px}
+.pwrap .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;margin:0;padding:0;border-radius:10px;background:transparent;color:var(--soft);display:flex;align-items:center;justify-content:center}
+.pwrap .eye:hover{color:var(--maroon)}.pwrap .eye svg{width:22px;height:22px}
 </style></head><body>
 <form class="box" id="f" autocomplete="off">
 <div class="ic">🔒</div><h1>فريق مبيعات سكن</h1><p>الصفحة دي للفريق بس. اكتب الباسورد.</p>
-<input id="pw" type="password" placeholder="الباسورد" aria-label="الباسورد" autofocus>
+<div class="pwrap"><input id="pw" type="password" placeholder="الباسورد" aria-label="الباسورد" autofocus>
+<button type="button" class="eye" id="eye" aria-label="إظهار الباسورد" title="إظهار الباسورد" onclick="var p=document.getElementById('pw'),s=p.type==='password';p.type=s?'text':'password';this.setAttribute('aria-label',s?'إخفاء الباسورد':'إظهار الباسورد');this.title=this.getAttribute('aria-label');this.querySelector('.sl').style.display=s?'none':'';p.focus();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line class="sl" x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
 <button id="go" type="submit">دخول</button><div class="err" id="err" role="alert"></div>
 <a href="./">← الرجوع للموقع</a>
 </form>
