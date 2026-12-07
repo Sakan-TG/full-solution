@@ -260,6 +260,21 @@
   .calc-note{font-size:12px;color:var(--ink-soft);margin-top:10px;}
   .calc-cta{display:flex;margin-top:12px;}
   .calc-cta .btn{flex:1;}
+  .calc-cta{gap:8px;flex-wrap:wrap;}
+  .calc-cta .btn{flex:1 1 100%;}
+  .btn-share{background:var(--maroon);color:#FEFCF9;}
+  .btn-share:hover{background:var(--maroon-dark);}
+  .addbox{margin-top:14px;border:1.5px dashed var(--taupe);border-radius:14px;padding:4px 10px 10px;background:#fff;}
+  .addbox .lbl{margin-top:6px;color:var(--maroon);}
+  .r3note{display:block;margin-top:6px;font-size:12.5px;font-weight:800;font-family:'Cairo',sans-serif;color:var(--maroon);}
+  .xtra{margin-top:10px;border:1.5px dashed var(--taupe);border-radius:12px;padding:8px 10px;background:#fff;}
+  .xtra .h{font-family:'Cairo',sans-serif;font-weight:800;font-size:12.5px;color:var(--maroon);margin-bottom:4px;}
+  .xtra .r{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 0;}
+  .xtra .r b{font-family:'Cairo',sans-serif;white-space:nowrap;}
+  .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding-top:8px;border-top:1.5px solid var(--line);}
+  .tot span{font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;}
+  .tot b{font-family:'Cairo',sans-serif;font-size:22px;color:var(--maroon);}
+  .res-top.sub b{font-size:17px;color:var(--ink);}
 
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:100;background:rgba(20,10,12,.94);display:none;flex-direction:column;}
@@ -443,11 +458,12 @@
       <div class="sheet-head"><h3 id="calc-h">🧮 احسب قسطك</h3><button class="x" id="dlg-x" type="button" aria-label="إغلاق">×</button></div>
       <div class="lbl">المساحة</div>
       <div class="opts" id="c-size"></div>
+      <div id="c-rooms"></div>
       <div class="lbl">الباقة (واحدة أو أكتر)</div>
       <div class="opts" id="c-pk"></div>
       <div class="res" id="c-res"></div>
       <p class="calc-note">المقدم بتاريخ النهاردة، والأقساط كل 3 شهور. الأرقام استرشادية — السعر النهائي ونظام السداد بيتأكدوا في العقد.</p>
-      <div class="calc-cta"><a class="btn btn-wa" id="c-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg>ابعتلنا الحسبة دي على واتساب</a></div>
+      <div class="calc-cta"><a class="btn btn-wa" id="c-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg>ابعتلنا الحسبة دي على واتساب</a><button class="btn btn-share" id="c-share" type="button">📤 شارك الحسبة كصورة</button></div>
     </div>
   </div>
 
@@ -606,9 +622,19 @@
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function addM(d,m){ var y=d.getFullYear(), mo=d.getMonth()+m, day=d.getDate(); var last=new Date(y,mo+1,0).getDate(); return new Date(y,mo,Math.min(day,last)); }
   function fmt(d){ return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+  var R3=DATA.room3||null, rooms3=false, CALC=null;
+  function r3Avail(){ return !!(R3&&R3.sizes&&R3.sizes.indexOf(cs)>=0); }
+  /* extra cost of the 3-rooms modification for the selected packages */
+  function r3Price(){ if(!rooms3||!r3Avail()) return 0; return ['fin','fur','app'].reduce(function(s,k){ return s+(sel[k]?(R3[k]||0):0); },0); }
+  function bindAddons(){ if($('c-addons')) [].forEach.call($('c-addons').children,function(b){ b.onclick=function(){ if(b.dataset.a==='bath') bathOn=!bathOn; else woodOn=!woodOn; renderCalc(); }; }); }
   function renderCalc(){
     $('c-size').innerHTML=Object.keys(SIZES).map(function(k){return '<button type="button" class="opt'+(k===cs?' on':'')+'" data-k="'+k+'">'+k+' م²</button>';}).join('');
-    [].forEach.call($('c-size').children,function(b){ b.onclick=function(){ cs=b.dataset.k; if(!WOOD_SIZES[cs]) woodOn=false; renderCalc(); }; });
+    [].forEach.call($('c-size').children,function(b){ b.onclick=function(){ cs=b.dataset.k; if(!WOOD_SIZES[cs]) woodOn=false; if(!r3Avail()) rooms3=false; renderCalc(); }; });
+    if(!r3Avail()) rooms3=false;
+    $('c-rooms').innerHTML=r3Avail()?'<div class="lbl">عدد الغرف</div><div class="opts">'+
+      '<button type="button" class="opt'+(!rooms3?' on':'')+'" data-r="2">غرفتين</button>'+
+      '<button type="button" class="opt'+(rooms3?' on':'')+'" data-r="3">🏠 3 غرف (تعديل معماري)</button></div>':'';
+    [].forEach.call($('c-rooms').querySelectorAll('button'),function(b){ b.onclick=function(){ rooms3=b.dataset.r==='3'; renderCalc(); }; });
     var all=sel.fin&&sel.fur&&sel.app;
     $('c-pk').innerHTML=['fin','fur','app'].map(function(k){return '<button type="button" class="opt'+(sel[k]?' on':'')+'" data-k="'+k+'">'+(sel[k]?'✓ ':'')+PKN[k]+'</button>';}).join('')+'<button type="button" class="opt full'+(all?' on':'')+'" data-k="all">🔑 الباقة الكاملة</button>';
     [].forEach.call($('c-pk').children,function(b){ b.onclick=function(){ var k=b.dataset.k; if(k==='all') sel={fin:true,fur:true,app:true}; else sel[k]=!sel[k]; renderCalc(); }; });
@@ -617,26 +643,85 @@
     if(!bathAvail) bathOn=false; if(!woodAvail) woodOn=false;
     var addonsHtml='';
     if(bathAvail||woodAvail){
-      addonsHtml='<div class="lbl" style="margin-top:14px">إضافات اختيارية على السعر</div><div class="opts" id="c-addons">'+
+      addonsHtml='<div class="addbox"><div class="lbl">➕ إضافات اختيارية (بسعر إضافي)</div><div class="opts" id="c-addons">'+
         (bathAvail?'<button type="button" class="opt'+(bathOn?' on':'')+'" data-a="bath">🚿 باقة حمام الدفن (+'+money(BATH*BATH_COUNT[cs])+' ج)</button>':'')+
         (woodAvail?'<button type="button" class="opt'+(woodOn?' on':'')+'" data-a="wood">🪵 ترقية الخشب الطبيعي (+'+money(WOOD)+' ج)</button>':'')+
-        '</div>';
+        '</div></div>';
     }
-    if(!keys.length){ $('c-res').innerHTML=addonsHtml+'<p style="font-size:14px;color:var(--ink-soft)">اختار باقة واحدة على الأقل.</p>'; $('c-wa').href=wa(waGeneral()); if($('c-addons')) [].forEach.call($('c-addons').children,function(b){ b.onclick=function(){ if(b.dataset.a==='bath') bathOn=!bathOn; else woodOn=!woodOn; renderCalc(); }; }); return; }
-    var addonsTotal=(bathOn&&bathAvail?BATH*BATH_COUNT[cs]:0)+(woodOn&&woodAvail?WOOD:0);
-    var tot=keys.reduce(function(s,k){return s+P[k];},0)+addonsTotal, dp=all?.10:.25, n=all?4:3;
+    CALC=null; $('c-share').disabled=true;
+    if(!keys.length){ $('c-res').innerHTML=addonsHtml+'<p style="font-size:14px;color:var(--ink-soft)">اختار باقة واحدة على الأقل.</p>'; $('c-wa').href=wa(waGeneral()); bindAddons(); return; }
+    var r3=r3Price();
+    var extras=[]; if(bathOn&&bathAvail) extras.push(['🚿 باقة حمام الدفن',BATH*BATH_COUNT[cs]]); if(woodOn&&woodAvail) extras.push(['🪵 ترقية الخشب الطبيعي',WOOD]);
+    var base=keys.reduce(function(s,k){return s+P[k];},0)+r3;
+    var tot=base+extras.reduce(function(s,e){return s+e[1];},0), dp=all?.10:.25, n=all?4:3;
     var down=Math.round(tot*dp), rest=tot-down, inst=Math.floor(rest/n), today=new Date();
     var rows=[['المقدم (النهاردة)',today,down]];
     for(var i=1;i<=n;i++) rows.push(['القسط '+['الأول','التاني','التالت','الرابع'][i-1],addM(today,3*i),i===n?rest-inst*(n-1):inst]);
     var label=all?'الباقة الكاملة: مقدم 10% + 4 أقساط كل 3 شهور':'مقدم 25% + 3 أقساط كل 3 شهور (9 شهور)';
-    var addonNames=[]; if(bathOn&&bathAvail) addonNames.push('حمام الدفن'); if(woodOn&&woodAvail) addonNames.push('خشب طبيعي');
-    var names=(all?'الباقة الكاملة':keys.map(function(k){return PKN[k];}).join(' + '))+(addonNames.length?' + '+addonNames.join(' + '):'');
-    $('c-res').innerHTML=addonsHtml+'<div class="res-top"><span>'+names+' — '+cs+' م²</span><b class="num">'+money(tot)+' ج</b></div><span class="sys">'+label+'</span>'+
+    var names=(all?'الباقة الكاملة':keys.map(function(k){return PKN[k];}).join(' + '))+(rooms3?' 3 غرف':'');
+    var r3note=rooms3?'🏠 شامل تعديل معماري 3 غرف بدل غرفتين (+'+money(r3)+' ج)':'';
+    CALC={names:names,size:cs,base:base,r3note:r3note,extras:extras,tot:tot,label:label,rows:rows};
+    $('c-share').disabled=false;
+    $('c-res').innerHTML=addonsHtml+'<div class="res-top'+(extras.length?' sub':'')+'"><span>'+names+' — '+cs+' م²</span><b class="num">'+money(base)+' ج</b></div>'+
+      (r3note?'<span class="r3note">'+r3note+'</span>':'')+
+      (extras.length?'<div class="xtra"><div class="h">➕ إضافات بسعر إضافي</div>'+extras.map(function(e){return '<div class="r"><span>+ '+e[0]+'</span><b class="num">'+money(e[1])+' ج</b></div>';}).join('')+'</div>'+
+        '<div class="tot"><span>الإجمالي</span><b class="num">'+money(tot)+' ج</b></div>':'')+
+      '<span class="sys">'+label+'</span>'+
       '<table class="sch"><thead><tr><th>الدفعة</th><th>التاريخ</th><th style="text-align:left">المبلغ</th></tr></thead><tbody>'+
       rows.map(function(r,j){return '<tr class="'+(j===0?'first':'')+'"><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td><td class="a">'+money(r[2])+' ج</td></tr>';}).join('')+'</tbody></table>';
-    if($('c-addons')) [].forEach.call($('c-addons').children,function(b){ b.onclick=function(){ if(b.dataset.a==='bath') bathOn=!bathOn; else woodOn=!woodOn; renderCalc(); }; });
-    $('c-wa').href=wa('السلام عليكم، حسبت القسط من موقع سكن:\n'+names+' — وحدة '+cs+' م²\nالإجمالي: '+money(tot)+' جنيه\n'+label+'\n'+rows.map(function(r){return '• '+r[0]+' ('+fmt(r[1])+'): '+money(r[2])+' جنيه';}).join('\n')+'\nحابب/ة أعرف الخطوات الجاية.');
+    bindAddons();
+    $('c-wa').href=wa('السلام عليكم، حسبت القسط من موقع سكن:\n'+names+' — وحدة '+cs+' م²: '+money(base)+' جنيه'+(r3note?'\n'+r3note.replace('🏠 ',''):'')+
+      (extras.length?'\nإضافات بسعر إضافي:\n'+extras.map(function(e){return '+ '+e[0]+': '+money(e[1])+' جنيه';}).join('\n'):'')+
+      '\nالإجمالي: '+money(tot)+' جنيه\n'+label+'\n'+rows.map(function(r){return '• '+r[0]+' ('+fmt(r[1])+'): '+money(r[2])+' جنيه';}).join('\n')+'\nحابب/ة أعرف الخطوات الجاية.');
   }
+  /* ---------- share the calculation as an image ---------- */
+  function calcImage(){
+    var c=CALC, W=1080, pad=64, F="'Cairo',Tahoma,sans-serif";
+    var H=430+(c.r3note?56:0)+(c.extras.length?110+c.extras.length*58:0)+110+c.rows.length*74+190;
+    var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var x=cv.getContext('2d');
+    x.direction='rtl'; x.textBaseline='middle';
+    function txt(s,px,py,size,color,weight,align){ x.font=(weight||700)+' '+size+'px '+F; x.fillStyle=color||'#3D2F2F'; x.textAlign=align||'right'; x.fillText(s,px,py); }
+    function rr(px,py,w,h,r){ x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r); x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath(); }
+    var R=W-pad, L=pad, y;
+    x.fillStyle='#FAF6F1'; x.fillRect(0,0,W,H);
+    x.fillStyle='#6B2737'; x.fillRect(0,0,W,150);
+    txt('سكن | Sakan',R,62,50,'#FEFCF9',800); txt('حسبة القسط',R,115,28,'#EADFD4',700);
+    txt(fmt(new Date()),L,88,26,'#EADFD4',700,'left');
+    y=220; txt(c.names+' — '+c.size+' م²',R,y,38,'#3D2F2F',800);
+    y+=70; txt(c.extras.length?'سعر الباقة':'الإجمالي',R,y,30,'#7A6660',700); txt(money(c.base)+' ج',L,y,c.extras.length?40:52,c.extras.length?'#3D2F2F':'#6B2737',800,'left');
+    if(c.r3note){ y+=56; txt(c.r3note,R,y,26,'#6B2737',800); }
+    if(c.extras.length){
+      y+=50; var bh=70+c.extras.length*58; x.setLineDash([12,8]); x.lineWidth=3; x.strokeStyle='#B5A49A'; rr(L,y,R-L,bh,22); x.fillStyle='#fff'; x.fill(); x.stroke(); x.setLineDash([]);
+      txt('➕ إضافات بسعر إضافي',R-28,y+38,28,'#6B2737',800);
+      c.extras.forEach(function(e,i){ var yy=y+92+i*58; txt('+ '+e[0],R-28,yy,30,'#3D2F2F',700); txt(money(e[1])+' ج',L+28,yy,30,'#3D2F2F',800,'left'); });
+      y+=bh+60; x.fillStyle='#E4D6C8'; x.fillRect(L,y-34,R-L,3);
+      txt('الإجمالي',R,y+6,34,'#3D2F2F',800); txt(money(c.tot)+' ج',L,y+6,52,'#6B2737',800,'left');
+    }
+    y+=80; txt(c.label,R,y,26,'#3D6B52',800);
+    y+=40; c.rows.forEach(function(r,i){ var yy=y+i*74+37; if(i%2===0){ x.fillStyle='#F3ECE3'; rr(L,yy-33,R-L,66,14); x.fill(); }
+      txt(r[0],R-20,yy,30,i===0?'#6B2737':'#3D2F2F',800); txt(fmt(r[1]),(R+L)/2+40,yy,28,'#7A6660',700,'center'); txt(money(r[2])+' ج',L+20,yy,30,i===0?'#6B2737':'#3D2F2F',800,'left'); });
+    y+=c.rows.length*74+50;
+    txt('الأرقام استرشادية — السعر النهائي ونظام السداد بيتأكدوا في العقد.',R,y,22,'#7A6660',700);
+    x.fillStyle='#6B2737'; x.fillRect(0,H-90,W,90);
+    txt('واتساب: 0'+PHONE.replace(/^20/,''),R,H-45,28,'#FEFCF9',800); txt('sakan-tg.github.io/full-solution',L,H-45,24,'#EADFD4',700,'left');
+    return cv;
+  }
+  $('c-share').onclick=function(){
+    if(!CALC) return; var btn=this, old=btn.textContent; btn.disabled=true; btn.textContent='...';
+    var done=function(){ btn.disabled=false; btn.textContent=old; };
+    (document.fonts&&document.fonts.load?Promise.all([document.fonts.load("800 30px 'Cairo'"),document.fonts.load("700 30px 'Cairo'")]).catch(function(){}):Promise.resolve()).then(function(){
+      calcImage().toBlob(function(blob){
+        var name='حسبة-سكن-'+CALC.size+'.png', file=null;
+        try{ file=new File([blob],name,{type:'image/png'}); }catch(_){}
+        if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:'حسبة القسط — سكن'}).catch(function(){}).then(done);
+        } else {
+          var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); done();
+        }
+      },'image/png');
+    });
+  };
   var vdlg=$('vdlg');
   $('vlist').innerHTML=(DATA.videos||[]).map(function(v){ return '<a class="vrow" href="'+v.url+'" target="_blank" rel="noopener"><span class="vth"><img src="'+(IMG[v.thumb]||v.thumb||'')+'" alt="" loading="lazy"><i></i></span><span class="vtx"><b>'+v.title+'</b><small>'+(v.sub||'')+'</small></span></a>'; }).join('');
   function openV(){ vdlg.classList.add('on'); vdlg.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
@@ -644,7 +729,7 @@
   $('vbox-open').onclick=openV; $('vdlg-x').onclick=closeV;
   vdlg.addEventListener('click',function(e){ if(e.target===vdlg) closeV(); });
   var dlg=$('dlg');
-  function openCalc(k){ cs=cur; sel=(!k||k==='full')?{fin:true,fur:true,app:true}:{fin:k==='fin',fur:k==='fur',app:k==='app'}; bathOn=false; woodOn=false; renderCalc(); dlg.classList.add('on'); dlg.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function openCalc(k){ cs=cur; sel=(!k||k==='full')?{fin:true,fur:true,app:true}:{fin:k==='fin',fur:k==='fur',app:k==='app'}; bathOn=false; woodOn=false; rooms3=false; renderCalc(); dlg.classList.add('on'); dlg.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function closeCalc(){ dlg.classList.remove('on'); dlg.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   [].forEach.call(document.querySelectorAll('.cta-bar .js-calc'),function(b){ b.addEventListener('click',function(){ openCalc(pkSel); }); });
   $('dlg-x').onclick=closeCalc;
