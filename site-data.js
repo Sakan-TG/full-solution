@@ -12,7 +12,7 @@ window.SAKAN_DATA = {
   whatsapp: '201036535503',
 
   // Google Analytics (Measurement ID شكله G-XXXXXXXXXX) — لو فاضي، مفيش تتبع
-  analyticsId: '',
+  analyticsId: 'G-FWQBDHJ1CW',
 
   // فولدر صيغة التوكيل على الدرايف
   poaFolder: 'https://drive.google.com/drive/folders/1ztbFQ9wfu6ABMTUB1iDA-UMJKT-NAAQQ',
