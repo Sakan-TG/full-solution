@@ -11,6 +11,9 @@ window.SAKAN_DATA = {
   // رقم الواتساب (بالكود الدولي من غير +)
   whatsapp: '201036535503',
 
+  // Google Analytics (Measurement ID شكله G-XXXXXXXXXX) — لو فاضي، مفيش تتبع
+  analyticsId: '',
+
   // فولدر صيغة التوكيل على الدرايف
   poaFolder: 'https://drive.google.com/drive/folders/1ztbFQ9wfu6ABMTUB1iDA-UMJKT-NAAQQ',
 
