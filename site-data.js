@@ -14,6 +14,10 @@ window.SAKAN_DATA = {
   // Google Analytics (Measurement ID شكله G-XXXXXXXXXX) — لو فاضي، مفيش تتبع
   analyticsId: 'G-FWQBDHJ1CW',
 
+  // لينك إنجاز CRM (مشروع Sakan · قناة Landing Page / Website). الشباك اللي بياخد اسم ورقم العميل قبل واتساب بيبعت هنا.
+  // لو مسحتيه (خليتيه '') الشباك بيختفي وواتساب بيفتح على طول.
+  leadUrl: 'https://api.engazcrm.net/webhook/integration/eltorkygroup/24/15/3',
+
   // فولدر صيغة التوكيل على الدرايف
   poaFolder: 'https://drive.google.com/drive/folders/1ztbFQ9wfu6ABMTUB1iDA-UMJKT-NAAQQ',
 
