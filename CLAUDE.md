@@ -6,8 +6,10 @@ The owner is non-technical and speaks Egyptian Arabic. Reply in simple Egyptian 
 
 ## Where things live
 - `site-data.js` — **the only place** for prices, brochure links (Drive), "from our work" videos, 3D videos per size, WhatsApp number, POA folder. `index.html` and `handover-steps.html` read from it.
-  - Keys: `fin` = تشطيب, `fur` = فرش, `app` = أجهزة, `full` = الباقة الكاملة. Sizes: `30`, `60`, `82`, `90`.
+  - Keys: `fin` = تشطيب, `fur` = فرش, `app` = أجهزة, `full` = الباقة الكاملة. Sizes: `30`, `60`, `82`, `90` (apartments) and `100` (villa, two floors).
   - Full-package price is computed (fin+fur+app); there is no separate number for it.
+  - A package with price `0` is hidden everywhere (tabs, calculator, Q&A). The villa `100` has finishing only for now; when the owner gives fur/app prices + brochures, set them in `site-data.js` and add furniture/appliance item lists for `'100'` in `SIZES` inside `index.html` (fields `fur`, `furSum`, `ac`, `heater`), then test.
+  - `room3` = 3-rooms modification for 82/90 (extra per package). `analyticsId` = Google Analytics; `analytics.js` sends click events.
 - `index.html` — main page. ~3 MB because ~70 images are embedded as base64 in one line (`var IMG={...}`). Never rewrite or regenerate this file; make small targeted edits only.
 - `sales.html` — password-protected (encrypted blob). Do not edit unless the owner provides the source.
 - `catalog.html`, `handover-steps.html` — standalone pages.

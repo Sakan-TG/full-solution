@@ -58,6 +58,14 @@ window.SAKAN_DATA = {
         app:  'https://drive.google.com/file/d/1Mop50y_YN0TYSi3HbH7vtTaiClL8jQv0/view'
       },
       video3d: 'https://drive.google.com/file/d/1p2Gg_RkjSpHaVYCeBB_q-3sR-Iw6-fva/view'
+    },
+    // فيلا 100 م² دورين — تشطيب بس لحد دلوقتي (fur و app = 0 يعني مش متاحين لسه)
+    '100': {
+      price: { fin: 1600000, fur: 0, app: 0 },
+      brochure: {
+        fin:  'https://drive.google.com/file/d/1xLLyeHKDngW0evjDEYUN2TFWJLTxz79q/view'
+      },
+      video3d: ''
     }
   },
 

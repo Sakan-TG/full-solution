@@ -80,7 +80,7 @@
   .step-head p{color:var(--ink-soft);font-size:14px;margin-top:2px;}
 
   /* sizes */
-  .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
   .size-card{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:13px 12px;text-align:right;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
   .size-card .m{font-family:'Cairo',sans-serif;font-weight:800;font-size:28px;line-height:1.1;}
   .size-card .m small{font-size:14px;color:var(--ink-soft);font-weight:700;}
@@ -270,6 +270,7 @@
   .hand .st .btn{align-self:flex-start;}
   .calc-cta{gap:8px;flex-wrap:wrap;}
   .calc-cta .btn{flex:1 1 100%;}
+  .calc-soon{flex-basis:100%;font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
   .btn-share{background:var(--maroon);color:#FEFCF9;}
   .btn-share:hover{background:var(--maroon-dark);}
   .addbox{margin-top:14px;border:1.5px dashed var(--taupe);border-radius:14px;padding:4px 10px 10px;background:#fff;}
@@ -312,6 +313,7 @@
   }
   @media (max-width:899px){
     .sizes{grid-template-columns:1fr 1fr;}
+    .sizes .size-card.villa{grid-column:1/-1;}
     .grid{grid-template-columns:repeat(3,1fr);gap:8px;}
     .tile{border-radius:12px;}
     .tile .cap{font-size:10.5px;bottom:6px;right:7px;left:7px;}
@@ -532,7 +534,21 @@
       furSum:'غرفتين نوم + ركنة + سفرة 4 كراسي + وحدة تلفاز + مطبخ Premium',
       fur:function(){return furBig(true);},
       fin:{san:'صرف لـ 3 تكييفات',gyp:'جيبسيوم بورد فلات للريسبشن والغرفتين والحمامات'},
-      ac:[['1','تكييف Midea 2.25 حصان (بارد)'],['2','تكييف Midea 1.5 حصان (بارد)']],heater:'2'}
+      ac:[['1','تكييف Midea 2.25 حصان (بارد)'],['2','تكييف Midea 1.5 حصان (بارد)']],heater:'2'},
+    '100':{d:'فيلا دورين — 3 حمامات',badge:'🏡 فيلا',villa:true,extraRoom:true,days:90,
+      finSum:['فيلا 100 م² دورين — 3 حمامات ومطبخ وسطح','عزل وكهرباء وصحي ومحارة وسيراميك ونجارة','جيبسيوم ودهانات ورخام وUPVC وسيكوريت للسلم وبازلت','مدة التنفيذ 90 يوم من استلامنا الفيلا'],
+      finList:[['💧','العزل',['عزل أسمنتي "سيكا" أو ما يماثلها لـ 3 حمامات والمطبخ والتراسات والأسطح','شامل اختبار العزل بالمياه']],
+        ['⚡','الكهرباء',['تأسيس وتشطيب شبكة الكهرباء بالكامل داخل وخارج الفيلا (العلب والصواعد واللوحات والتغذية الرئيسية)','أسلاك "السويدي"، لوحات وقواطع "شنايدر"، مفاتيح وبرايز "فينوس"','إضاءة حسب التصميم: سبوتات، أباليك، بروفايل ليد، ماجنتيك لايت']],
+        ['🚿','الصحي',['تغذية وصرف لـ 3 حمامات والمطبخ والسطح واللاند سكيب','تغذية "بانينجر PPR" وصرف "كيسيل"','أطقم حمامات "ديورافيت" + الخلاطات والدش والإكسسوارات','تأسيس حمام السباحة واللاند سكيب + صرف التكييفات']],
+        ['🧱','المحارة',['محارة بالتأكيس والتربيع والطرطشة مع شبك فايبر','ضبط رأسية الحوائط والمناسيب وتجهيز فتحات النجارة']],
+        ['🔲','السيراميك',['أرضيات الفيلا 70×70 فرز أول','سيراميك حوائط 30×60 فرز أول','سيراميك السطح 60×60 فرز تاني']],
+        ['🚪','النجارة',['أبواب الغرف والحمامات خشب طبيعي مصمت بقشرة الأرو','شامل المفصلات والكوالين والأكر']],
+        ['◻️','الجيبسيوم بورد',['جيبسيوم بورد أخضر مقاوم للرطوبة، فلات لكل أسقف الفيلا ما عدا البلكونات']],
+        ['🪨','الرخام',['رخام مطبخ "جلاكسي أسود" بطول المطبخ مع تخانات وصدادة مياه ووزرة','رخام السلم والمدخل "أسواني أسود"']],
+        ['🎨','الدهانات',['تجهيز وتنظيف الأسطح + وجه سيلر','معجون "سافيتو" ثم صنفرة','وجه بطانة + دهانات نهائية "جوتن" بالألوان المعتمدة']],
+        ['❄️','مواسير الفريون',['مواسير نحاس جنوب أفريقي للتكييفات، شامل التوريد والتركيب']],
+        ['🪟','واجهات UPVC',['3 أبواب بلكونة وشباك غرفة UPVC بزجاج عاكس أبيض','جزء ثابت علوي وسلك بليسيه + الإكسسوارات والتركيب']],
+        ['🏡','السلم والخارج',['سيكوريت للسلم سمك 10 مم','بازلت حوالين الفيلا من الخارج','نظافة الموقع وتسليم الفيلا نظيفة وجاهزة']]]}
   };
   Object.keys(SIZES).forEach(function(k){ var d=DATA.sizes[k]||{}; SIZES[k].price=d.price||{fin:0,fur:0,app:0}; SIZES[k].pdf=d.brochure||{}; if(d.video3d) SIZES[k].video3d=d.video3d; });
   function furBig(dining){
@@ -562,16 +578,21 @@
   function wa(m){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);}
   function src(id,s){return IMG[id]||'';}
   function money(n){return Math.round(n).toLocaleString('en-US');}
+  /* unit label ("وحدة 90 م²" / "فيلا 100 م²") and which packages a size offers (price > 0) */
+  function U(k){ k=k||cur; return (SIZES[k].villa?'فيلا ':'وحدة ')+k+' م²'; }
+  function avail(k,S){ S=S||SIZES[cur]; if(k==='full') return S.price.fin>0&&S.price.fur>0&&S.price.app>0; return S.price[k]>0; }
+  function firstPk(S){ return ['full','fin','fur','app'].filter(function(x){return avail(x,S);})[0]||'fin'; }
+  function onlyAvail(o,S){ var r={}; ['fin','fur','app'].forEach(function(k){ r[k]=!!o[k]&&avail(k,S); }); if(!r.fin&&!r.fur&&!r.app) r[firstPk(S)==='full'?'fin':firstPk(S)]=true; return r; }
   function item(id){return ITEMS.filter(function(i){return i.id===id;})[0]||{id:id,cat:'plan'};}
   function total(S){return S.price.fin+S.price.fur+S.price.app;}
   function priceOf(k,S){return k==='full'?total(S):S.price[k];}
   function plan(k,p){ var full=k==='full', dp=Math.round(p*(full?.1:.25)), n=full?4:3; return {down:dp,n:n,inst:Math.round((p-dp)/n),full:full}; }
-  function waGeneral(){return 'السلام عليكم، شفت موقع سكن وحابب/ة أعرف تفاصيل '+PKN[pkSel]+' لوحدة '+cur+' م²';}
+  function waGeneral(){return 'السلام عليكم، شفت موقع سكن وحابب/ة أعرف تفاصيل '+PKN[pkSel]+' ل'+U();}
 
   /* ---------- sizes + plan ---------- */
   var sz=$('sizes');
   Object.keys(SIZES).forEach(function(k){
-    var S=SIZES[k], b=document.createElement('button'); b.type='button'; b.className='size-card'; b.setAttribute('role','radio'); b.dataset.k=k;
+    var S=SIZES[k], b=document.createElement('button'); b.type='button'; b.className='size-card'+(S.villa?' villa':''); b.setAttribute('role','radio'); b.dataset.k=k;
     b.innerHTML='<span class="tick"></span><div class="m">'+k+' <small>م²</small></div><div class="d">'+S.d+'</div>'+(S.badge?'<span class="badge">'+S.badge+'</span>':'<span class="badge">'+S.pieces+' قطعة</span>');
     b.addEventListener('click',function(){ setSize(k); });
     sz.appendChild(b);
@@ -580,13 +601,13 @@
     var S=SIZES[cur], views=[];
     if(S.plan) views.push(['plan','المخطط',S.plan]);
     if(S.plan3d) views.push(['3d','3D',S.plan3d]);
-    $('plan-title').textContent='مخطط وحدة '+cur+' م²';
-    if(!views.length){ $('plan-seg').innerHTML=''; $('plan-body').innerHTML='<div class="plan-empty">مخطط وحدة '+cur+' م² بيوصلك على واتساب في دقيقة <a class="btn btn-line btn-sm" style="margin-inline-start:8px" href="'+wa('السلام عليكم، ممكن مخطط وحدة '+cur+' م²؟')+'" target="_blank" rel="noopener">اطلب المخطط</a></div>'; return; }
+    $('plan-title').textContent='مخطط '+U();
+    if(!views.length){ $('plan-seg').innerHTML=''; $('plan-body').innerHTML='<div class="plan-empty">مخطط '+U()+' بيوصلك على واتساب في دقيقة <a class="btn btn-line btn-sm" style="margin-inline-start:8px" href="'+wa('السلام عليكم، ممكن مخطط '+U()+'؟')+'" target="_blank" rel="noopener">اطلب المخطط</a></div>'; return; }
     if(!views.some(function(v){return v[0]===planView;})) planView=views[0][0];
     $('plan-seg').innerHTML=views.length>1?views.map(function(v){return '<button type="button" data-v="'+v[0]+'" class="'+(v[0]===planView?'on':'')+'">'+v[1]+'</button>';}).join(''):'';
     [].forEach.call($('plan-seg').children,function(b){ b.onclick=function(){ planView=b.dataset.v; renderPlan(); }; });
     var v=views.filter(function(x){return x[0]===planView;})[0];
-    $('plan-body').innerHTML='<div class="plan-img" id="plan-img"><img src="'+src(v[2],'l')+'" alt="مخطط وحدة '+cur+' م²"><span class="cap">دوس للتكبير</span></div>'+(S.video3d?'<a class="plan-vid" href="'+S.video3d+'" target="_blank" rel="noopener">شوف فيديو 3D للوحدة '+cur+' م²</a>':'');
+    $('plan-body').innerHTML='<div class="plan-img" id="plan-img"><img src="'+src(v[2],'l')+'" alt="مخطط '+U()+'"><span class="cap">دوس للتكبير</span></div>'+(S.video3d?'<a class="plan-vid" href="'+S.video3d+'" target="_blank" rel="noopener">شوف فيديو 3D للوحدة '+cur+' م²</a>':'');
     $('plan-img').onclick=function(){ openLB(views.map(function(x){return item(x[2]);}),views.indexOf(v)); };
   }
 
@@ -594,26 +615,30 @@
   function li(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
   function acc(g){return '<details class="acc"><summary><span class="ic">'+g[0]+'</span>'+g[1]+'</summary>'+li(g[2])+'</details>';}
   function groupsFor(k,S){
-    if(k==='fin') return finGroups(S);
+    if(k==='fin') return S.finList||finGroups(S);
     if(k==='fur') return S.fur().concat([['🍳','المطبخ Premium',KITCHEN],['🎁','إضافات ضمن الباقة',EXTRAS]]);
     if(k==='app') return [['🔌','الأجهزة',appList(S)]];
     return null;
   }
   function highlights(k,S){
     if(k==='full') return ['تشطيب كامل + فرش + أجهزة — بيت جاهز تعيش فيه',S.furSum,'تشطيب 3 شهور، وبعده فرش وأجهزة في 45 يوم','أوفر نظام سداد: 10% مقدم والباقي على سنة'];
+    if(k==='fin'&&S.finSum) return S.finSum;
     if(k==='fin') return ['عزل وكهرباء وصحي وسيراميك ونجارة','جيبسيوم بورد ودهانات ورخام وألوميتال','خامات معتمدة وإشراف هندسي','مدة التنفيذ 3 شهور من استلامنا المفتاح'];
     if(k==='fur') return [S.furSum,cur==='30'?'خشب طبيعي HPL + خشب سويدي':'الخشب باختيارك: HPL أو Hand Made','ستائر وسجاد ومراتب وديكور ضمن الباقة','45 يوم شاملة التوريد والنقل والتركيب'];
     return ['كل الأجهزة الأساسية لوحدتك','تكييف: '+S.ac.map(function(x){return (x[0]==='1'?'':x[0]+' × ')+x[1].replace('تكييف ','');}).join(' + '),'تلاجة وغسالة وشاشة وسخان وميكروويف وبوتاجاز وغلاية','توريد وتركيب ضمن المدة'];
   }
   function renderPkg(){
+    if(!avail(pkSel,SIZES[cur])) pkSel=firstPk(SIZES[cur]);
+    var vis=0; [].forEach.call($('pk-tabs').children,function(b){ var a=avail(b.dataset.k,SIZES[cur]); b.style.display=a?'':'none'; if(a) vis++; });
+    $('pk-tabs').style.gridTemplateColumns='repeat('+vis+',1fr)';
     var S=SIZES[cur], k=pkSel, p=priceOf(k,S), pl=plan(k,p);
     $('pk-title').textContent='اختار باقتك — '+cur+' م²';
     [].forEach.call($('pk-tabs').children,function(b){ b.classList.toggle('on',b.dataset.k===k); b.setAttribute('aria-selected',b.dataset.k===k); });
     var pdf=S.pdf[k];
     var bro=pdf?'<a class="btn btn-line" href="'+pdf+'" target="_blank" rel="noopener">📄 البروشور PDF</a>'
-                :'<a class="btn btn-line" href="'+wa('السلام عليكم، ممكن بروشور '+PKN[k]+' لوحدة '+cur+' م²؟')+'" target="_blank" rel="noopener">📄 اطلب البروشور</a>';
+                :'<a class="btn btn-line" href="'+wa('السلام عليكم، ممكن بروشور '+PKN[k]+' ل'+U()+'؟')+'" target="_blank" rel="noopener">📄 اطلب البروشور</a>';
     var h='<div class="pk-main"><div>'+
-      '<div class="pk-name">'+PKN[k]+' · وحدة '+cur+' م²</div>'+
+      '<div class="pk-name">'+PKN[k]+' · '+U()+'</div>'+
       '<div class="pk-price num">'+money(p)+' <small>جنيه</small></div>'+
       '<div class="pk-pay"><span class="tag">بدون فوايد</span><br>مقدم <b class="num">'+money(pl.down)+'</b> ج ('+(pl.full?'10%':'25%')+')، والباقي <b class="num">'+pl.n+' أقساط × '+money(pl.inst)+'</b> ج كل 3 شهور'+(pl.full?' (على سنة)':' (خلال 9 شهور)')+'</div>'+
       '<div class="pk-ctas"><button class="btn btn-dark js-calc" type="button">🧮 احسب قسطك</button>'+bro+'</div>'+
@@ -642,18 +667,20 @@
   function r3Price(){ if(!rooms3||!r3Avail()) return 0; return ['fin','fur','app'].reduce(function(s,k){ return s+(sel[k]?(R3[k]||0):0); },0); }
   function bindAddons(){ if($('c-addons')) [].forEach.call($('c-addons').children,function(b){ b.onclick=function(){ if(b.dataset.a==='bath') bathOn=!bathOn; else woodOn=!woodOn; renderCalc(); }; }); }
   function renderCalc(){
-    $('c-size').innerHTML=Object.keys(SIZES).map(function(k){return '<button type="button" class="opt'+(k===cs?' on':'')+'" data-k="'+k+'">'+k+' م²</button>';}).join('');
+    $('c-size').innerHTML=Object.keys(SIZES).map(function(k){return '<button type="button" class="opt'+(k===cs?' on':'')+'" data-k="'+k+'">'+(SIZES[k].villa?'🏡 ':'')+U(k).replace('وحدة ','')+'</button>';}).join('');
     [].forEach.call($('c-size').children,function(b){ b.onclick=function(){ cs=b.dataset.k; if(!WOOD_SIZES[cs]) woodOn=false; if(!r3Avail()) rooms3=false; renderCalc(); }; });
+    sel=onlyAvail(sel,SIZES[cs]);
     if(!r3Avail()) rooms3=false;
     $('c-rooms').innerHTML=r3Avail()?'<div class="lbl">عدد الغرف</div><div class="opts">'+
       '<button type="button" class="opt'+(!rooms3?' on':'')+'" data-r="2">غرفتين</button>'+
       '<button type="button" class="opt'+(rooms3?' on':'')+'" data-r="3">🏠 3 غرف (تعديل معماري)</button></div>':'';
     [].forEach.call($('c-rooms').querySelectorAll('button'),function(b){ b.onclick=function(){ rooms3=b.dataset.r==='3'; renderCalc(); }; });
     var all=sel.fin&&sel.fur&&sel.app;
-    $('c-pk').innerHTML=['fin','fur','app'].map(function(k){return '<button type="button" class="opt'+(sel[k]?' on':'')+'" data-k="'+k+'">'+(sel[k]?'✓ ':'')+PKN[k]+'</button>';}).join('')+'<button type="button" class="opt full'+(all?' on':'')+'" data-k="all">🔑 الباقة الكاملة</button>';
-    [].forEach.call($('c-pk').children,function(b){ b.onclick=function(){ var k=b.dataset.k; if(k==='all') sel={fin:true,fur:true,app:true}; else sel[k]=!sel[k]; renderCalc(); }; });
+    $('c-pk').innerHTML=['fin','fur','app'].filter(function(k){return avail(k,SIZES[cs]);}).map(function(k){return '<button type="button" class="opt'+(sel[k]?' on':'')+'" data-k="'+k+'">'+(sel[k]?'✓ ':'')+PKN[k]+'</button>';}).join('')+(avail('full',SIZES[cs])?'<button type="button" class="opt full'+(all?' on':'')+'" data-k="all">🔑 الباقة الكاملة</button>':'')+
+      (avail('full',SIZES[cs])?'':'<p class="calc-soon">'+U(cs)+': متاح التشطيب بس دلوقتي — الفرش والأجهزة قريب.</p>');
+    [].forEach.call($('c-pk').querySelectorAll('button'),function(b){ b.onclick=function(){ var k=b.dataset.k; if(k==='all') sel={fin:true,fur:true,app:true}; else sel[k]=!sel[k]; renderCalc(); }; });
     var P=SIZES[cs].price, keys=['fin','fur','app'].filter(function(k){return sel[k];});
-    var bathAvail=sel.fin, woodAvail=sel.fur&&WOOD_SIZES[cs];
+    var bathAvail=sel.fin&&!!BATH_COUNT[cs], woodAvail=sel.fur&&WOOD_SIZES[cs];
     if(!bathAvail) bathOn=false; if(!woodAvail) woodOn=false;
     var addonsHtml='';
     if(bathAvail||woodAvail){
@@ -676,7 +703,7 @@
     var r3note=rooms3?'🏠 شامل تعديل معماري 3 غرف بدل غرفتين (+'+money(r3)+' ج)':'';
     CALC={names:names,size:cs,base:base,r3note:r3note,extras:extras,tot:tot,label:label,rows:rows};
     $('c-share').disabled=false;
-    $('c-res').innerHTML=addonsHtml+'<div class="res-top'+(extras.length?' sub':'')+'"><span>'+names+' — '+cs+' م²</span><b class="num">'+money(base)+' ج</b></div>'+
+    $('c-res').innerHTML=addonsHtml+'<div class="res-top'+(extras.length?' sub':'')+'"><span>'+names+' — '+U(cs)+'</span><b class="num">'+money(base)+' ج</b></div>'+
       (r3note?'<span class="r3note">'+r3note+'</span>':'')+
       (extras.length?'<div class="xtra"><div class="h">➕ إضافات بسعر إضافي</div>'+extras.map(function(e){return '<div class="r"><span>+ '+e[0]+'</span><b class="num">'+money(e[1])+' ج</b></div>';}).join('')+'</div>'+
         '<div class="tot"><span>الإجمالي</span><b class="num">'+money(tot)+' ج</b></div>':'')+
@@ -684,7 +711,7 @@
       '<table class="sch"><thead><tr><th>الدفعة</th><th>التاريخ</th><th style="text-align:left">المبلغ</th></tr></thead><tbody>'+
       rows.map(function(r,j){return '<tr class="'+(j===0?'first':'')+'"><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td><td class="a">'+money(r[2])+' ج</td></tr>';}).join('')+'</tbody></table>';
     bindAddons();
-    $('c-wa').href=wa('السلام عليكم، حسبت القسط من موقع سكن:\n'+names+' — وحدة '+cs+' م²: '+money(base)+' جنيه'+(r3note?'\n'+r3note.replace('🏠 ',''):'')+
+    $('c-wa').href=wa('السلام عليكم، حسبت القسط من موقع سكن:\n'+names+' — '+U(cs)+': '+money(base)+' جنيه'+(r3note?'\n'+r3note.replace('🏠 ',''):'')+
       (extras.length?'\nإضافات بسعر إضافي:\n'+extras.map(function(e){return '+ '+e[0]+': '+money(e[1])+' جنيه';}).join('\n'):'')+
       '\nالإجمالي: '+money(tot)+' جنيه\n'+label+'\n'+rows.map(function(r){return '• '+r[0]+' ('+fmt(r[1])+'): '+money(r[2])+' جنيه';}).join('\n')+'\nحابب/ة أعرف الخطوات الجاية.');
   }
@@ -701,7 +728,7 @@
     x.fillStyle='#6B2737'; x.fillRect(0,0,W,150);
     txt('سكن | Sakan',R,62,50,'#FEFCF9',800); txt('حسبة القسط',R,115,28,'#EADFD4',700);
     txt(fmt(new Date()),L,88,26,'#EADFD4',700,'left');
-    y=220; txt(c.names+' — '+c.size+' م²',R,y,38,'#3D2F2F',800);
+    y=220; txt(c.names+' — '+U(c.size),R,y,38,'#3D2F2F',800);
     y+=70; txt(c.extras.length?'سعر الباقة':'الإجمالي',R,y,30,'#7A6660',700); txt(money(c.base)+' ج',L,y,c.extras.length?40:52,c.extras.length?'#3D2F2F':'#6B2737',800,'left');
     if(c.r3note){ y+=56; txt(c.r3note,R,y,26,'#6B2737',800); }
     if(c.extras.length){
@@ -789,7 +816,7 @@
 
   /* ---------- quick answers ---------- */
   function norm(t){ return (t||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[؟?!.,،]/g,' ').replace(/\s+/g,' ').trim(); }
-  function btnWa(q){ return '<a class="btn btn-wa btn-sm" href="'+wa('السلام عليكم، عندي سؤال: '+q+' (وحدة '+cur+' م²)')+'" target="_blank" rel="noopener">اسأل فريقنا على واتساب</a>'; }
+  function btnWa(q){ return '<a class="btn btn-wa btn-sm" href="'+wa('السلام عليكم، عندي سؤال: '+q+' ('+U()+')')+'" target="_blank" rel="noopener">اسأل فريقنا على واتساب</a>'; }
   function go(id,label){ return '<a class="btn btn-line btn-sm" href="#'+id+'">'+label+'</a>'; }
   var QA=[
     {q:'الأسعار كام؟',k:['سعر','اسعار','بكام','كام','تكلف','تمن','ثمن','فلوس','جنيه'],
@@ -829,6 +856,19 @@
     {q:'بتشتغلوا فين؟',k:['فين','مكان','منطقه','بورتو','جولف','عماره','العلمين','مارينا','بتشتغلو','تشتغلو','شغالين'],
      a:function(){return 'بننفذ ونسلّم داخل <b>بورتو جولف</b>. ابعتلنا رقم العمارة والوحدة على واتساب ونأكدلك على طول.';}}
   ];
+  /* sizes that offer finishing only (e.g. the villa): answers that talk about furniture/appliances switch to these */
+  var FIN_ONLY_A={
+    'الأسعار كام؟':function(S){ return 'ل'+U()+': متاح <b>التشطيب</b> بس دلوقتي بسعر <b class="num">'+money(S.price.fin)+'</b> ج. الفرش والأجهزة قريب.'; },
+    'فيه تقسيط؟':function(S){ var p=plan('fin',S.price.fin); return 'أيوه، <b>بدون فوايد</b>: مقدم 25% والباقي 3 أقساط كل 3 شهور (9 شهور). ل'+U()+': مقدم <b class="num">'+money(p.down)+'</b> ج، والقسط <b class="num">'+money(p.inst)+'</b> ج.'; },
+    'المدة قد إيه؟':function(S){ return 'تشطيب ال'+U()+' <b>'+(S.days||90)+' يوم</b> من تاريخ استلامنا الموقع، بعد ما تخلص إجراءات الاستلام مع المطوّر.'; },
+    'الباقة الكاملة فيها إيه؟':function(S){ return 'ل'+U()+' متاح <b>التشطيب</b> بس دلوقتي:'+li(S.finSum)+'الفرش والأجهزة قريب.'; },
+    'أقدر آخد تشطيب بس أو فرش بس؟':function(S){ return 'ل'+U()+' متاح <b>التشطيب</b> بس دلوقتي بسعر <b class="num">'+money(S.price.fin)+'</b> ج (مقدم 25% والباقي على 9 شهور). الفرش والأجهزة قريب.'; },
+    'الفرش فيه إيه؟':function(){ return 'فرش ال'+U()+' لسه بنجهزه وهيبقى متاح قريب. اسألنا على واتساب ونبلغك أول ما يجهز.'; },
+    'التشطيب فيه إيه؟':function(S){ return 'تشطيب ال'+U()+':'+li(S.finList.map(function(g){return '<b>'+g[1]+':</b> '+g[2][0];}))+'المدة '+(S.days||90)+' يوم.'; },
+    'الأجهزة ماركاتها إيه؟':function(){ return 'أجهزة ال'+U()+' لسه بنجهزها وهتبقى متاحة قريب.'; }
+  };
+  QA.forEach(function(x){ var a=x.a, act=x.act; x.a=function(){ var S=SIZES[cur]; if(!avail('full',S)&&FIN_ONLY_A[x.q]) return FIN_ONLY_A[x.q](S); return a(); };
+    if(act) x.act=function(){ var h=act(); return avail('full',SIZES[cur])?h:h.replace(/<button[^>]*data-pk="(fur|app|full)"[^>]*>[^<]*<\/button>/g,''); }; });
   function showQA(i,typed,scroll){
     var x=QA[i];
     [].forEach.call($('chipq').querySelectorAll('[data-i]'),function(b){ b.classList.toggle('on',+b.dataset.i===i); });

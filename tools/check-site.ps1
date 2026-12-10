@@ -48,9 +48,9 @@ foreach ($size in '30','60','82','90') {
   if ($data -notmatch "'$size'\s*:\s*\{") { "  [ناقص] مساحة $size"; $problems++ }
 }
 $priceCount = ([regex]::Matches($data, 'price:\s*\{\s*fin:\s*\d+,\s*fur:\s*\d+,\s*app:\s*\d+\s*\}')).Count
-if ($priceCount -ne 4) { "  [مشكلة] لقيت $priceCount أسعار بدل 4"; $problems++ } else { "  الأسعار الأربعة موجودة ✓" }
+if ($priceCount -lt 4) { "  [مشكلة] لقيت $priceCount أسعار بس (المفروض 4 على الأقل)"; $problems++ } else { "  الأسعار موجودة ($priceCount) ✓" }
 $broCount = ([regex]::Matches($data, '(fin|fur|full|app):\s*''https://drive\.google\.com/file/d/[A-Za-z0-9_-]{20,}/view''')).Count
-if ($broCount -ne 16) { "  [مشكلة] لقيت $broCount بروشور بدل 16"; $problems++ } else { "  الـ 16 بروشور موجودين ✓" }
+if ($broCount -lt 16) { "  [مشكلة] لقيت $broCount بروشور بس (المفروض 16 على الأقل)"; $problems++ } else { "  البروشورات موجودة ($broCount) ✓" }
 
 # --- every Drive link opens publicly
 if (-not $SkipOnline) {
