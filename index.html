@@ -919,7 +919,7 @@
 
   /* ---------- lightbox ---------- */
   var L=[],li_=0,lb=$('lb');
-  function show(){ var i=L[li_]; $('lb-img').src=src(i.id,'l'); $('lb-cap').textContent=(i.kind==='3d'?'تصميم 3D — ':'')+(CAT[i.cat]||''); $('lb-count').textContent=(li_+1)+' / '+L.length; }
+  function show(){ var i=L[li_]; if(typeof zReset==='function') zReset(); $('lb-img').src=src(i.id,'l'); $('lb-cap').textContent=(i.kind==='3d'?'تصميم 3D — ':'')+(CAT[i.cat]||''); $('lb-count').textContent=(li_+1)+' / '+L.length; }
   function openLB(list,n){ L=list; li_=n; show(); lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function close(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   function step(d){ if(L.length<2) return; li_=(li_+d+L.length)%L.length; show(); }
@@ -928,8 +928,37 @@
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){ if(lb.classList.contains('on')) close(); else if(dlg.classList.contains('on')) closeCalc(); else if(vdlg.classList.contains('on')) closeV(); return; }
     if(!lb.classList.contains('on')) return; if(e.key==='ArrowLeft') step(1); if(e.key==='ArrowRight') step(-1); });
-  var x0=null; $('lb-stage').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
-  $('lb-stage').addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>45) step(dx>0?1:-1); x0=null; });
+  /* zoom: pinch with 2 fingers or double-tap; drag when zoomed; swipe changes photo only when not zoomed. Desktop: wheel / double-click */
+  var stg=$('lb-stage'), lim=$('lb-img'), zs=1, zx=0, zy=0, pinch=null, pan=null, x0=null, lastTap=0;
+  stg.style.touchAction='none';
+  function zApply(anim){ lim.style.transition=anim?'transform .2s':'none'; lim.style.transform=zs>1?'translate('+zx+'px,'+zy+'px) scale('+zs+')':''; }
+  function zClamp(){ if(zs<=1.01){zs=1;zx=0;zy=0;return;} var r=stg.getBoundingClientRect(), mx=Math.max(0,(lim.offsetWidth*zs-r.width)/2), my=Math.max(0,(lim.offsetHeight*zs-r.height)/2); zx=Math.max(-mx,Math.min(mx,zx)); zy=Math.max(-my,Math.min(my,zy)); }
+  function zReset(){ zs=1; zx=0; zy=0; zApply(false); }
+  function zTo(ns,px,py){ var r=stg.getBoundingClientRect(), cx=px-r.left-r.width/2, cy=py-r.top-r.height/2; ns=Math.max(1,Math.min(4,ns)); zx=cx-(cx-zx)*ns/zs; zy=cy-(cy-zy)*ns/zs; zs=ns; zClamp(); }
+  function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY); }
+  function mid(t){ return {x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2}; }
+  stg.addEventListener('touchstart',function(e){
+    var t=e.touches;
+    if(t.length===2){ pinch={d:dist(t),s:zs}; pan=null; x0=null; }
+    else if(t.length===1){ if(zs>1){ pan={x:t[0].clientX-zx,y:t[0].clientY-zy}; x0=null; } else x0=t[0].clientX; }
+  },{passive:true});
+  stg.addEventListener('touchmove',function(e){
+    var t=e.touches;
+    if(pinch&&t.length===2){ e.preventDefault(); var m=mid(t); zTo(pinch.s*dist(t)/pinch.d,m.x,m.y); zApply(false); }
+    else if(pan&&t.length===1){ e.preventDefault(); zx=t[0].clientX-pan.x; zy=t[0].clientY-pan.y; zClamp(); zApply(false); }
+  },{passive:false});
+  stg.addEventListener('touchend',function(e){
+    var c=e.changedTouches[0];
+    if(pinch){ if(e.touches.length<2){ pinch=null; zClamp(); zApply(true); if(e.touches.length===1&&zs>1) pan={x:e.touches[0].clientX-zx,y:e.touches[0].clientY-zy}; } return; }
+    if(pan){ pan=null; }
+    var now=Date.now();
+    if(now-lastTap<300){ lastTap=0; x0=null; if(zs>1) zReset(); else { zTo(2.5,c.clientX,c.clientY); } zApply(true); return; }
+    lastTap=now;
+    if(x0!==null&&zs===1){ var dx=c.clientX-x0; if(Math.abs(dx)>45){ lastTap=0; step(dx>0?1:-1); } }
+    x0=null;
+  });
+  stg.addEventListener('wheel',function(e){ if(!lb.classList.contains('on')) return; e.preventDefault(); zTo(zs*(e.deltaY<0?1.25:0.8),e.clientX,e.clientY); zApply(true); },{passive:false});
+  lim.addEventListener('dblclick',function(e){ if(zs>1) zReset(); else zTo(2.5,e.clientX,e.clientY); zApply(true); });
 
   setSize(cur);
 
