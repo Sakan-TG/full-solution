@@ -378,7 +378,7 @@
   <section id="photos" style="padding-top:0;">
     <div class="wrap">
       <div class="step-head"><span class="step-num">2</span><div><h2>سابقة أعمالنا</h2><p>صور حقيقية من وحدات سلّمناها. دوس على أي صورة تكبرها.</p></div></div>
-      <button type="button" class="vbox" id="vbox-open"><span class="vthumbs"><img data-im="living-3" alt="" loading="lazy"><img data-im="kitchen-1" alt="" loading="lazy"><img data-im="kitchen-2" alt="" loading="lazy"><i></i></span><span class="vtx"><b>فيديوهات من تنفيذنا</b><small>6 فيديوهات · دوس وشوفها</small></span><span class="vgo">‹</span></button>
+      <button type="button" class="vbox" id="vbox-open"><span class="vthumbs"><img data-im="living-3" alt="" loading="lazy"><img data-im="kitchen-1" alt="" loading="lazy"><img data-im="kitchen-2" alt="" loading="lazy"><i></i></span><span class="vtx"><b>فيديوهات من تنفيذنا</b><small id="vcount">6 فيديوهات · دوس وشوفها</small></span><span class="vgo">‹</span></button>
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
       <div class="more"><button class="more-btn" id="more" type="button"><span class="plus">+</span><span>اتفرّج على أكتر</span></button><div class="more-bar"><i id="more-bar"></i></div><div class="more-meta" id="more-meta"></div></div>
@@ -576,7 +576,7 @@
   try{ var s0=localStorage.getItem('sakan-size'); if(s0&&SIZES[s0]) cur=s0; }catch(e){}
   var $=function(id){return document.getElementById(id);};
   function wa(m){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);}
-  function src(id,s){return IMG[id]||'';}
+  function src(id,s){ if(id.indexOf('g:')===0) return 'https://lh3.googleusercontent.com/d/'+id.slice(2)+'='+(s==='l'?'w1600':'w700'); return IMG[id]||''; }
   function money(n){return Math.round(n).toLocaleString('en-US');}
   /* unit label ("وحدة 90 م²" / "فيلا 100 م²") and which packages a size offers (price > 0) */
   function U(k){ k=k||cur; return (SIZES[k].villa?'فيلا ':'وحدة ')+k+' م²'; }
@@ -764,7 +764,11 @@
     });
   };
   var vdlg=$('vdlg');
-  $('vlist').innerHTML=(DATA.videos||[]).map(function(v){ return '<a class="vrow" href="'+v.url+'" target="_blank" rel="noopener"><span class="vth"><img src="'+(IMG[v.thumb]||v.thumb||'')+'" alt="" loading="lazy"><i></i></span><span class="vtx"><b>'+v.title+'</b><small>'+(v.sub||'')+'</small></span></a>'; }).join('');
+  function renderVideos(list){
+    $('vlist').innerHTML=list.map(function(v){ return '<a class="vrow" href="'+v.url+'" target="_blank" rel="noopener"><span class="vth"><img src="'+(IMG[v.thumb]||v.thumb||'')+'" alt="" loading="lazy"><i></i></span><span class="vtx"><b>'+v.title+'</b><small>'+(v.sub||'')+'</small></span></a>'; }).join('');
+    $('vcount').textContent=list.length+' فيديوهات · دوس وشوفها';
+  }
+  renderVideos(DATA.videos||[]);
   function openV(){ vdlg.classList.add('on'); vdlg.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function closeV(){ vdlg.classList.remove('on'); vdlg.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   $('vbox-open').onclick=openV; $('vdlg-x').onclick=closeV;
@@ -928,6 +932,23 @@
   $('lb-stage').addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>45) step(dx>0?1:-1); x0=null; });
 
   setSize(cur);
+
+  /* ---------- photos & videos from the Drive folder (automatic) ----------
+     reads DATA.driveFeed (Apps Script web app). If it fails, the page stays as it is. */
+  if(DATA.driveFeed && window.fetch){
+    var esc=function(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+    fetch(DATA.driveFeed).then(function(r){ return r.json(); }).then(function(f){
+      var ph=(f&&f.photos||[]).filter(function(p){ return p.id&&CAT[p.cat]; });
+      if(ph.length){
+        ITEMS=ph.map(function(p){ return {id:'g:'+p.id,cat:p.cat,kind:'drive'}; }).concat(ITEMS);
+        renderFilters(); renderGrid();
+      }
+      var vs=(f&&f.videos||[]).filter(function(v){ return v.id; }).map(function(v){
+        return {title:esc(v.name||'فيديو من تنفيذنا'),sub:esc(v.note||'من تنفيذنا'),url:'https://drive.google.com/file/d/'+v.id+'/view',thumb:'https://lh3.googleusercontent.com/d/'+v.id+'=w400'};
+      });
+      if(vs.length) renderVideos(vs.concat(DATA.videos||[]));
+    }).catch(function(){});
+  }
 })();
 </script>
 </body>

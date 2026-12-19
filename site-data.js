@@ -14,6 +14,10 @@ window.SAKAN_DATA = {
   // Google Analytics (Measurement ID شكله G-XXXXXXXXXX) — لو فاضي، مفيش تتبع
   analyticsId: 'G-FWQBDHJ1CW',
 
+  // صور وفيديوهات فولدر الدرايف "موقع سكن" — بتظهر على الموقع لوحدها (Apps Script على حساب أمنية)
+  // لو اللينك ده وقع، الموقع بيفضل شغال بالصور القديمة عادي.
+  driveFeed: 'https://script.google.com/macros/s/AKfycby92nRly-aNXBPpwQ_4i62HGnIF2Ir1X63rtPVESBO4DK_ltTcMZiOWdGoQbz4BOj69/exec',
+
   // لينك إنجاز CRM (مشروع Sakan · قناة Landing Page / Website). الشباك اللي بياخد اسم ورقم العميل قبل واتساب بيبعت هنا.
   // لو مسحتيه (خليتيه '') الشباك بيختفي وواتساب بيفتح على طول.
   leadUrl: 'https://api.engazcrm.net/webhook/integration/eltorkygroup/24/15/3',
